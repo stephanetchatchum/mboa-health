@@ -41,13 +41,17 @@ export default function MentalHealth() {
     if (!breathing) return;
     const sequence = [{ phase: 'Inhale', ms: 4000 }, { phase: 'Hold', ms: 7000 }, { phase: 'Exhale', ms: 8000 }];
     let i = 0;
+    let timeoutId;
     setBreathPhase(sequence[0].phase);
-    const run = () => {
-      i = (i + 1) % sequence.length;
-      setBreathPhase(sequence[i].phase);
+    const scheduleNext = () => {
+      timeoutId = setTimeout(() => {
+        i = (i + 1) % sequence.length;
+        setBreathPhase(sequence[i].phase);
+        scheduleNext();
+      }, sequence[i].ms);
     };
-    const interval = setInterval(run, 4000);
-    return () => clearInterval(interval);
+    scheduleNext();
+    return () => clearTimeout(timeoutId);
   }, [breathing]);
 
   const selectMood = (label) => {
@@ -88,8 +92,12 @@ export default function MentalHealth() {
         <p className="font-semibold text-sm mb-3">🌬️ Breathing Exercise (4-7-8)</p>
         <div className="flex flex-col items-center py-4">
           <div
-            className="rounded-full bg-mboa-pale flex items-center justify-center text-mboa-green-dark font-semibold text-sm transition-all duration-[4000ms]"
-            style={{ width: breathing ? (breathPhase === 'Inhale' ? 140 : breathPhase === 'Hold' ? 140 : 80) : 80, height: breathing ? (breathPhase === 'Inhale' ? 140 : breathPhase === 'Hold' ? 140 : 80) : 80 }}
+            className="rounded-full bg-mboa-pale flex items-center justify-center text-mboa-green-dark font-semibold text-sm transition-all"
+            style={{
+              width: breathing ? (breathPhase === 'Exhale' ? 80 : 140) : 80,
+              height: breathing ? (breathPhase === 'Exhale' ? 80 : 140) : 80,
+              transitionDuration: breathPhase === 'Inhale' ? '4000ms' : breathPhase === 'Exhale' ? '8000ms' : '300ms',
+            }}
           >
             {breathing ? breathPhase : 'Ready'}
           </div>
