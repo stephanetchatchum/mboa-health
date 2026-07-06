@@ -25,6 +25,12 @@ function RequireOnboarding({ children }) {
   return children;
 }
 
+function RedirectIfOnboarded({ children }) {
+  const { state } = useApp();
+  if (state.onboarded) return <Navigate to="/home" replace />;
+  return children;
+}
+
 export default function App() {
   const location = useLocation();
   const showNav = NAV_ROUTES.includes(location.pathname);
@@ -32,7 +38,7 @@ export default function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Onboarding />} />
+        <Route path="/" element={<RedirectIfOnboarded><Onboarding /></RedirectIfOnboarded>} />
         <Route path="/home" element={<RequireOnboarding><Home /></RequireOnboarding>} />
         <Route path="/body-explorer" element={<RequireOnboarding><BodyExplorer /></RequireOnboarding>} />
         <Route path="/illnesses" element={<RequireOnboarding><IllnessLibrary /></RequireOnboarding>} />
