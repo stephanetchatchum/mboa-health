@@ -4,7 +4,7 @@ const AppContext = createContext(null);
 
 const STORAGE_KEY = 'mboa_health_state_v1';
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+export const todayStr = () => new Date().toISOString().slice(0, 10);
 
 const defaultState = {
   onboarded: false,
@@ -22,6 +22,7 @@ const defaultState = {
   apiKey: '',
   darkMode: false,
   subscriptionTier: 'free', // 'free' | 'pro' | 'max'
+  lastQuizDate: null,
 };
 
 function loadState() {
@@ -193,6 +194,19 @@ export function AppProvider({ children }) {
     setState((s) => ({ ...s, user: { ...s.user, ...updates } }));
   }, []);
 
+  const answerDailyQuiz = useCallback((isCorrect) => {
+    setState((s) => {
+      if (s.lastQuizDate === todayStr()) return s; // already answered today — no repeat XP
+      let next = { ...s, lastQuizDate: todayStr() };
+      if (isCorrect) {
+        next.xp = s.xp + 5;
+        next.badges = checkBadges(next);
+      }
+      return next;
+    });
+    if (isCorrect) logActivity('Answered the Daily Challenge correctly (+5 XP)');
+  }, [checkBadges, logActivity]);
+
   const toggleDarkMode = useCallback(() => {
     setState((s) => ({ ...s, darkMode: !s.darkMode }));
   }, []);
@@ -215,6 +229,7 @@ export function AppProvider({ children }) {
     setApiKey,
     setSubscriptionTier,
     updateUser,
+    answerDailyQuiz,
     toggleDarkMode,
     logActivity,
     logout,
