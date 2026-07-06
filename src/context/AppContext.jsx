@@ -21,6 +21,7 @@ const defaultState = {
   activity: [], // { text, ts }
   apiKey: '',
   darkMode: false,
+  subscriptionTier: 'free', // 'free' | 'pro' | 'max'
 };
 
 function loadState() {
@@ -181,6 +182,17 @@ export function AppProvider({ children }) {
     setState((s) => ({ ...s, apiKey }));
   }, []);
 
+  const TIER_NAMES = { free: 'MBOA Free', pro: 'MBOA Pro', max: 'MBOA Max' };
+
+  const setSubscriptionTier = useCallback((tier) => {
+    setState((s) => ({ ...s, subscriptionTier: tier }));
+    logActivity(`Switched to ${TIER_NAMES[tier] || tier}`);
+  }, [logActivity]);
+
+  const updateUser = useCallback((updates) => {
+    setState((s) => ({ ...s, user: { ...s.user, ...updates } }));
+  }, []);
+
   const toggleDarkMode = useCallback(() => {
     setState((s) => ({ ...s, darkMode: !s.darkMode }));
   }, []);
@@ -201,6 +213,8 @@ export function AppProvider({ children }) {
     addJournalEntry,
     awardBadge,
     setApiKey,
+    setSubscriptionTier,
+    updateUser,
     toggleDarkMode,
     logActivity,
     logout,
