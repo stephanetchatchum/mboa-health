@@ -3,6 +3,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { EXPERTS, initials } from '../data/experts';
 import { useApp } from '../context/AppContext';
 
+const REPLY_POOL = [
+  "Thanks for sharing that. Can you tell me when this started, and how severe it feels on a scale of 1 to 10?",
+  "I understand — that doesn't sound comfortable. Have you noticed anything that makes it better or worse?",
+  "Good to know. Based on what you've told me so far, I'd keep an eye on it for the next day or two and stay hydrated.",
+  "Got it, thank you. In the meantime, try to rest — I'll follow up shortly with more specific guidance.",
+  "That's helpful context. If anything changes or gets worse, message me right away and we'll take the next step together.",
+];
+
 export default function ExpertChat() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -21,17 +29,15 @@ export default function ExpertChat() {
 
   const send = () => {
     if (!input.trim()) return;
+    const replyIndex = messages.filter((m) => m.from === 'me').length % REPLY_POOL.length;
     setMessages((m) => [...m, { from: 'me', text: input }]);
     setInput('');
     logActivity(`Messaged ${doc?.name}`);
     setTyping(true);
     setTimeout(() => {
       setTyping(false);
-      setMessages((m) => [
-        ...m,
-        { from: 'doctor', text: 'Thank you for reaching out. I have received your message and will respond shortly. In the meantime, please check our illness library for information related to your concern.' },
-      ]);
-    }, 2000);
+      setMessages((m) => [...m, { from: 'doctor', text: REPLY_POOL[replyIndex] }]);
+    }, 1600 + Math.random() * 700);
   };
 
   if (!doc) return null;
