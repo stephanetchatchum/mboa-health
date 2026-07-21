@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import Screen from '../components/Screen';
-import Icon from '../components/Icon';
 import { ILLNESSES, DIFFICULTY_COLORS } from '../data/illnesses';
 import { fetchWikiSummary } from '../utils/wikipedia';
 import { useApp } from '../context/AppContext';
@@ -48,14 +46,10 @@ export default function IllnessDetail() {
 
   return (
     <Screen>
-      <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-mboa-slate mb-4 text-sm font-medium">
-        <ArrowLeft size={16} strokeWidth={2} /> Back
-      </button>
+      <button onClick={() => navigate(-1)} className="text-mboa-slate mb-4">← Back</button>
 
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-12 h-12 rounded-2xl bg-mboa-pale flex items-center justify-center flex-shrink-0">
-          <Icon name={illness.icon} size={24} strokeWidth={2} className="text-mboa-green" />
-        </div>
+        <span className="text-3xl">{illness.emoji}</span>
         <div>
           <h1 className="text-xl font-bold">{illness.name}</h1>
           <div className="flex gap-1.5 mt-1">
@@ -143,7 +137,7 @@ function QuizModal({ illness, onClose }) {
         </div>
         {answered !== null && (
           <button onClick={onClose} className="w-full bg-mboa-green text-white font-semibold py-3 rounded-2xl">
-            {answered === correct ? 'Nice! +5 XP' : 'Close'}
+            {answered === correct ? 'Nice! +5 XP 🎉 Close' : 'Close'}
           </button>
         )}
       </div>

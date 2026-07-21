@@ -1,20 +1,19 @@
 import { useState, useEffect } from 'react';
-import { Laugh, Smile, Meh, Frown, CloudRain, Wind, NotebookPen, Sparkles, HeartHandshake, Phone } from 'lucide-react';
 import Screen from '../components/Screen';
 import { useApp } from '../context/AppContext';
 import { MENTAL_HEALTH_TIPS } from '../data/mentalHealthTips';
 
 const MOODS = [
-  { Icon: Laugh, label: 'Great' },
-  { Icon: Smile, label: 'Good' },
-  { Icon: Meh, label: 'Okay' },
-  { Icon: Frown, label: 'Low' },
-  { Icon: CloudRain, label: 'Anxious' },
+  { emoji: '😄', label: 'Great' },
+  { emoji: '🙂', label: 'Good' },
+  { emoji: '😐', label: 'Okay' },
+  { emoji: '😔', label: 'Low' },
+  { emoji: '😰', label: 'Anxious' },
 ];
 
 const MOOD_MESSAGES = {
-  Great: "That's wonderful to hear! Keep doing what's working for you.",
-  Good: "Glad you're doing well today. Keep it up!",
+  Great: "That's wonderful to hear! Keep doing what's working for you. 🎉",
+  Good: "Glad you're doing well today. Keep it up! 🙂",
   Okay: "An okay day is still a day you got through. Be gentle with yourself.",
   Low: "It's okay to have low days. Consider trying a breathing exercise below.",
   Anxious: "Anxiety can feel overwhelming. Try the 4-7-8 breathing exercise below to find calm.",
@@ -59,10 +58,7 @@ export default function MentalHealth() {
   return (
     <Screen>
       <div className="rounded-3xl p-6 mb-5 text-white" style={{ background: 'linear-gradient(135deg, #2E7D52, #4a9d75)' }}>
-        <div className="flex items-center gap-2 mb-1">
-          <HeartHandshake size={22} strokeWidth={2} />
-          <h1 className="text-xl font-bold">You are not alone</h1>
-        </div>
+        <h1 className="text-xl font-bold mb-1">You are not alone 💚</h1>
         <p className="text-sm opacity-90">Your mental health matters as much as your physical health.</p>
       </div>
 
@@ -74,7 +70,7 @@ export default function MentalHealth() {
             onClick={() => selectMood(m.label)}
             className={`flex flex-col items-center gap-1 p-2 rounded-2xl transition-colors ${mood === m.label ? 'bg-mboa-pale' : ''}`}
           >
-            <m.Icon size={26} strokeWidth={1.8} className={mood === m.label ? 'text-mboa-green' : 'text-mboa-slate'} />
+            <span className="text-3xl">{m.emoji}</span>
             <span className="text-[11px] text-mboa-slate font-medium">{m.label}</span>
           </button>
         ))}
@@ -89,9 +85,7 @@ export default function MentalHealth() {
       <h2 className="font-bold mb-3">Activities</h2>
 
       <div className="card p-4 mb-3">
-        <p className="font-semibold text-sm mb-3 flex items-center gap-1.5">
-          <Wind size={16} strokeWidth={2} className="text-mboa-green" /> Breathing Exercise (4-7-8)
-        </p>
+        <p className="font-semibold text-sm mb-3">🌬️ Breathing Exercise (4-7-8)</p>
         <div className="flex flex-col items-center py-4">
           <div
             className="rounded-full bg-mboa-pale flex items-center justify-center text-mboa-green-dark font-semibold text-sm transition-all duration-[4000ms]"
@@ -109,9 +103,7 @@ export default function MentalHealth() {
       </div>
 
       <div className="card p-4 mb-3">
-        <p className="font-semibold text-sm mb-3 flex items-center gap-1.5">
-          <NotebookPen size={16} strokeWidth={2} className="text-mboa-green" /> Guided Journal
-        </p>
+        <p className="font-semibold text-sm mb-3">📓 Guided Journal</p>
         <p className="text-xs text-mboa-slate mb-2">What are you grateful for today?</p>
         <textarea
           rows={3}
@@ -132,9 +124,7 @@ export default function MentalHealth() {
       </div>
 
       <div className="card p-4 mb-6">
-        <p className="font-semibold text-sm mb-3 flex items-center gap-1.5">
-          <Sparkles size={16} strokeWidth={2} className="text-mboa-green" /> Positive Affirmations
-        </p>
+        <p className="font-semibold text-sm mb-3">✨ Positive Affirmations</p>
         <div className="bg-mboa-pale rounded-2xl p-4 text-center min-h-[80px] flex items-center justify-center">
           <p className="text-sm text-mboa-green-dark font-medium">{AFFIRMATIONS[affirmationIdx]}</p>
         </div>
@@ -147,10 +137,8 @@ export default function MentalHealth() {
       </div>
 
       <div className="bg-red-500 text-white rounded-2xl p-4 flex items-center justify-between">
-        <p className="text-sm font-medium pr-3">Feeling overwhelmed? You are not alone — reach out now.</p>
-        <a href="tel:112" className="bg-white text-red-500 font-bold text-sm px-4 py-2 rounded-2xl flex-shrink-0 flex items-center gap-1.5">
-          <Phone size={14} strokeWidth={2.2} /> Call
-        </a>
+        <p className="text-sm font-medium pr-3">Feeling overwhelmed? You are not alone — reach out now 💚</p>
+        <a href="tel:112" className="bg-white text-red-500 font-bold text-sm px-4 py-2 rounded-2xl flex-shrink-0">Call</a>
       </div>
     </Screen>
   );

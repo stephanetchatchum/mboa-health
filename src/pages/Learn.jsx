@@ -1,7 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Check } from 'lucide-react';
 import Screen from '../components/Screen';
-import Icon from '../components/Icon';
 import { UNITS } from '../data/lessons';
 import { useApp } from '../context/AppContext';
 
@@ -33,7 +31,7 @@ export default function Learn() {
                   <button
                     disabled={status === 'locked'}
                     onClick={() => navigate(`/lesson/${lesson.id}`)}
-                    className={`w-16 h-16 rounded-full flex items-center justify-center shadow-sm transition-transform active:scale-95 ${
+                    className={`w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-sm transition-transform active:scale-95 ${
                       status === 'completed'
                         ? 'bg-mboa-green text-white'
                         : status === 'current'
@@ -41,7 +39,7 @@ export default function Learn() {
                         : 'bg-mboa-border text-mboa-slate'
                     }`}
                   >
-                    {status === 'completed' ? <Check size={26} strokeWidth={2.5} /> : <Icon name={lesson.icon} size={24} strokeWidth={2} />}
+                    {status === 'completed' ? '✓' : lesson.emoji}
                   </button>
                   <p className={`text-xs mt-1.5 font-medium ${status === 'locked' ? 'text-mboa-slate' : 'text-mboa-charcoal'}`}>{lesson.title}</p>
                 </div>

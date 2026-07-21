@@ -53,13 +53,13 @@ export function getLevel(xp) {
 }
 
 export const BADGES = [
-  { id: 'first_step', name: 'First Step', icon: 'Footprints', condition: 'Complete your first lesson' },
-  { id: 'week_warrior', name: 'Week Warrior', icon: 'Flame', condition: 'Reach a 7 day streak' },
-  { id: 'symptom_sleuth', name: 'Symptom Sleuth', icon: 'Search', condition: 'Use the Symptom Checker 5 times' },
-  { id: 'body_master', name: 'Body Master', icon: 'HeartPulse', condition: 'Complete the Body Basics unit' },
-  { id: 'mental_champion', name: 'Mental Health Champion', icon: 'HeartHandshake', condition: 'Complete the Mental Health Zone' },
-  { id: 'illness_expert', name: 'Illness Expert', icon: 'BookOpen', condition: 'Read 10 illness cards' },
-  { id: 'top_scholar', name: 'Top Scholar', icon: 'Trophy', condition: 'Reach 500 XP' },
+  { id: 'first_step', name: 'First Step', icon: '👣', condition: 'Complete your first lesson' },
+  { id: 'week_warrior', name: 'Week Warrior', icon: '🔥', condition: 'Reach a 7 day streak' },
+  { id: 'symptom_sleuth', name: 'Symptom Sleuth', icon: '🕵️', condition: 'Use the Symptom Checker 5 times' },
+  { id: 'body_master', name: 'Body Master', icon: '🫀', condition: 'Complete the Body Basics unit' },
+  { id: 'mental_champion', name: 'Mental Health Champion', icon: '💚', condition: 'Complete the Mental Health Zone' },
+  { id: 'illness_expert', name: 'Illness Expert', icon: '📚', condition: 'Read 10 illness cards' },
+  { id: 'top_scholar', name: 'Top Scholar', icon: '🏆', condition: 'Reach 500 XP' },
 ];
 
 export function AppProvider({ children }) {

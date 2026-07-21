@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Send } from 'lucide-react';
 import { EXPERTS, initials } from '../data/experts';
 import { useApp } from '../context/AppContext';
 
@@ -40,9 +39,7 @@ export default function ExpertChat() {
   return (
     <div className="app-shell flex flex-col h-screen">
       <div className="flex items-center gap-3 px-4 py-4 border-b border-mboa-border bg-white">
-        <button onClick={() => navigate(-1)} className="text-mboa-slate">
-          <ArrowLeft size={19} strokeWidth={2} />
-        </button>
+        <button onClick={() => navigate(-1)} className="text-mboa-slate text-lg">←</button>
         <div className="w-10 h-10 rounded-full bg-mboa-pale flex items-center justify-center font-bold text-mboa-green-dark text-sm">
           {initials(doc.name)}
         </div>
@@ -72,9 +69,7 @@ export default function ExpertChat() {
           placeholder="Type your message..."
           className="flex-1 card px-4 py-2.5 border border-mboa-border outline-none focus:border-mboa-green text-sm"
         />
-        <button onClick={send} className="bg-mboa-green text-white w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
-          <Send size={16} strokeWidth={2} />
-        </button>
+        <button onClick={send} className="bg-mboa-green text-white w-10 h-10 rounded-full flex items-center justify-center">➤</button>
       </div>
     </div>
   );

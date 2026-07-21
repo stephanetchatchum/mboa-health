@@ -1,12 +1,11 @@
 import { NavLink } from 'react-router-dom';
-import { Home, BookOpen, Stethoscope, MessageCircleHeart, CircleUserRound } from 'lucide-react';
 
 const TABS = [
-  { to: '/home', label: 'Home', Icon: Home },
-  { to: '/learn', label: 'Learn', Icon: BookOpen },
-  { to: '/symptoms', label: 'Symptoms', Icon: Stethoscope },
-  { to: '/expert', label: 'Expert', Icon: MessageCircleHeart },
-  { to: '/profile', label: 'Profile', Icon: CircleUserRound },
+  { to: '/home', label: 'Home', icon: '🏠' },
+  { to: '/learn', label: 'Learn', icon: '📘' },
+  { to: '/symptoms', label: 'Symptoms', icon: '🩺' },
+  { to: '/expert', label: 'Expert', icon: '👨‍⚕️' },
+  { to: '/profile', label: 'Profile', icon: '👤' },
 ];
 
 export default function BottomNav() {
@@ -23,12 +22,8 @@ export default function BottomNav() {
               }`
             }
           >
-            {({ isActive }) => (
-              <>
-                <tab.Icon size={22} strokeWidth={isActive ? 2.4 : 1.8} className="mb-0.5" />
-                {tab.label}
-              </>
-            )}
+            <span className="text-xl leading-none mb-0.5">{tab.icon}</span>
+            {tab.label}
           </NavLink>
         ))}
       </div>

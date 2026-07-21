@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { HeartPulse, Stethoscope, Flame, HeartHandshake, Camera } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 const SLIDES = [
-  { Icon: HeartPulse, title: 'Know Your Body', subtitle: 'Learn how every organ and system in your body works.' },
-  { Icon: Stethoscope, title: 'Check Your Symptoms', subtitle: 'Describe how you feel and get instant AI-powered health guidance.' },
-  { Icon: Flame, title: 'Stay Healthy Daily', subtitle: 'Build health habits with streaks, badges, and daily lessons just like Duolingo.' },
+  { emoji: '🫀', title: 'Know Your Body', subtitle: 'Learn how every organ and system in your body works.' },
+  { emoji: '🩺', title: 'Check Your Symptoms', subtitle: 'Describe how you feel and get instant AI-powered health guidance.' },
+  { emoji: '🔥', title: 'Stay Healthy Daily', subtitle: 'Build health habits with streaks, badges, and daily lessons just like Duolingo.' },
 ];
 
 export default function Onboarding() {
@@ -45,8 +44,8 @@ export default function Onboarding() {
           ))}
         </div>
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <div className="w-40 h-40 rounded-full bg-mboa-pale flex items-center justify-center mb-8 animate-pop">
-            <slide.Icon size={64} strokeWidth={1.6} className="text-mboa-green" />
+          <div className="w-40 h-40 rounded-full bg-mboa-pale flex items-center justify-center text-6xl mb-8 animate-pop">
+            {slide.emoji}
           </div>
           <h1 className="text-2xl font-bold text-mboa-charcoal mb-3">{slide.title}</h1>
           <p className="text-mboa-slate leading-relaxed max-w-xs">{slide.subtitle}</p>
@@ -72,9 +71,7 @@ export default function Onboarding() {
   if (step === 3) {
     return (
       <div className="app-shell flex flex-col items-center justify-center px-6 text-center gap-6">
-        <div className="w-20 h-20 rounded-full bg-mboa-pale flex items-center justify-center mb-2">
-          <HeartHandshake size={36} strokeWidth={1.8} className="text-mboa-green" />
-        </div>
+        <div className="text-5xl mb-2">💚</div>
         <h1 className="text-2xl font-bold">Welcome to MBOA Health</h1>
         <p className="text-mboa-slate">Create an account to start your health journey.</p>
         <div className="w-full flex flex-col gap-3 mt-4">
@@ -101,8 +98,8 @@ export default function Onboarding() {
       <p className="text-mboa-slate mb-6">{mode === 'signup' ? 'Start your health journey today.' : 'Welcome back!'}</p>
 
       <div className="flex justify-center mb-6">
-        <div className="w-20 h-20 rounded-full bg-mboa-pale flex items-center justify-center border-2 border-dashed border-mboa-green/40">
-          <Camera size={28} strokeWidth={1.8} className="text-mboa-green" />
+        <div className="w-20 h-20 rounded-full bg-mboa-pale flex items-center justify-center text-3xl border-2 border-dashed border-mboa-green/40">
+          📷
         </div>
       </div>
 

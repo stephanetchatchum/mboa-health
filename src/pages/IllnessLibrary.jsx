@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Screen from '../components/Screen';
-import Icon from '../components/Icon';
 import { ILLNESSES, CATEGORIES, DIFFICULTY_COLORS } from '../data/illnesses';
 
 export default function IllnessLibrary() {
@@ -49,9 +48,7 @@ export default function IllnessLibrary() {
             onClick={() => navigate(`/illnesses/${illness.id}`)}
             className="card p-4 text-left active:scale-95 transition-transform"
           >
-            <div className="w-9 h-9 rounded-xl bg-mboa-pale flex items-center justify-center mb-2">
-              <Icon name={illness.icon} size={18} strokeWidth={2} className="text-mboa-green" />
-            </div>
+            <div className="text-2xl mb-2">{illness.emoji}</div>
             <p className="font-semibold text-sm mb-1">{illness.name}</p>
             <p className="text-xs text-mboa-slate mb-2 leading-tight">{illness.blurb}</p>
             <div className="flex items-center gap-1.5 flex-wrap">
