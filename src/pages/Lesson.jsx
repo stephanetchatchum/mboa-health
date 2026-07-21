@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { X, Lightbulb, PartyPopper, CircleCheckBig } from 'lucide-react';
 import Screen from '../components/Screen';
+import Icon from '../components/Icon';
 import { getLessonContent } from '../data/lessons';
 import { useApp } from '../context/AppContext';
 
@@ -22,7 +24,9 @@ export default function Lesson() {
     return (
       <Screen>
         <div className="flex flex-col items-center text-center pt-10">
-          <div className="text-6xl mb-4 animate-pop">🎉</div>
+          <div className="w-24 h-24 rounded-full bg-mboa-pale flex items-center justify-center mb-4 animate-pop">
+            <PartyPopper size={44} strokeWidth={1.8} className="text-mboa-green" />
+          </div>
           <h1 className="text-2xl font-bold mb-2">Lesson Complete!</h1>
           <p className="text-mboa-slate mb-6">You earned 10 XP for finishing "{content.title}".</p>
           <div className="card p-4 w-full mb-6">
@@ -42,7 +46,9 @@ export default function Lesson() {
   return (
     <Screen>
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate(-1)} className="text-mboa-slate text-lg">✕</button>
+        <button onClick={() => navigate(-1)} className="text-mboa-slate">
+          <X size={20} strokeWidth={2} />
+        </button>
         <div className="flex-1 h-2 bg-mboa-border rounded-full overflow-hidden">
           <div className="h-full bg-mboa-green rounded-full transition-all" style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }} />
         </div>
@@ -50,7 +56,9 @@ export default function Lesson() {
 
       {step === 0 && (
         <div className="text-center pt-6">
-          <div className="text-6xl mb-4">{content.emoji}</div>
+          <div className="w-20 h-20 rounded-full bg-mboa-pale flex items-center justify-center mx-auto mb-4">
+            <Icon name={content.icon} size={38} strokeWidth={1.8} className="text-mboa-green" />
+          </div>
           <h1 className="text-2xl font-bold mb-3">{content.title}</h1>
           <p className="text-mboa-slate leading-relaxed">{content.intro}</p>
         </div>
@@ -58,7 +66,9 @@ export default function Lesson() {
 
       {step === 1 && (
         <div className="card p-5 mt-4 bg-mboa-pale">
-          <p className="text-sm font-semibold text-mboa-green-dark mb-2">💡 Did you know?</p>
+          <p className="text-sm font-semibold text-mboa-green-dark mb-2 flex items-center gap-1.5">
+            <Lightbulb size={16} strokeWidth={2} /> Did you know?
+          </p>
           <p className="text-mboa-charcoal leading-relaxed">{content.didYouKnow}</p>
         </div>
       )}
@@ -73,7 +83,9 @@ export default function Lesson() {
 
       {step === 4 && (
         <div className="text-center pt-6">
-          <div className="text-6xl mb-4">✅</div>
+          <div className="w-20 h-20 rounded-full bg-mboa-pale flex items-center justify-center mx-auto mb-4">
+            <CircleCheckBig size={38} strokeWidth={1.8} className="text-mboa-green" />
+          </div>
           <h1 className="text-2xl font-bold mb-3">Great work!</h1>
           <p className="text-mboa-slate leading-relaxed mb-4">You've completed all the steps for this lesson.</p>
           <div className="card p-4 inline-block px-8">

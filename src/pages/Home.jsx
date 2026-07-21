@@ -1,16 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Bell, Flame } from 'lucide-react';
 import { useApp, getLevel } from '../context/AppContext';
 import Screen from '../components/Screen';
+import Icon from '../components/Icon';
 import { UNITS } from '../data/lessons';
 
 const FEATURES = [
-  { to: '/body-explorer', icon: '🫀', title: '3D Body Explorer', desc: 'Explore how your organs work' },
-  { to: '/illnesses', icon: '📚', title: 'World Illness Library', desc: 'Learn about diseases' },
-  { to: '/symptoms', icon: '🩺', title: 'AI Symptom Checker', desc: 'Get instant guidance' },
-  { to: '/learn', icon: '📘', title: 'Daily Lessons', desc: 'Build your streak' },
-  { to: '/mental-health', icon: '💚', title: 'Mental Health Zone', desc: 'You are not alone' },
-  { to: '/expert', icon: '👨‍⚕️', title: 'Ask a Health Expert', desc: 'Chat with real doctors' },
+  { to: '/body-explorer', icon: 'HeartPulse', title: '3D Body Explorer', desc: 'Explore how your organs work' },
+  { to: '/illnesses', icon: 'BookOpen', title: 'World Illness Library', desc: 'Learn about diseases' },
+  { to: '/symptoms', icon: 'Stethoscope', title: 'AI Symptom Checker', desc: 'Get instant guidance' },
+  { to: '/learn', icon: 'BookOpen', title: 'Daily Lessons', desc: 'Build your streak' },
+  { to: '/mental-health', icon: 'HeartHandshake', title: 'Mental Health Zone', desc: 'You are not alone' },
+  { to: '/expert', icon: 'MessageCircleHeart', title: 'Ask a Health Expert', desc: 'Chat with real doctors' },
 ];
 
 const DAILY_QUIZ = {
@@ -22,7 +24,7 @@ const DAILY_QUIZ = {
 function streakMessage(streak) {
   if (streak === 0) return 'Start a lesson today to begin your streak!';
   if (streak < 3) return "Great start — keep the momentum going!";
-  if (streak < 7) return "You're on fire this week! 🔥";
+  if (streak < 7) return "You're on fire this week!";
   return "Incredible consistency — you're a true Health Champion!";
 }
 
@@ -42,14 +44,18 @@ export default function Home() {
       <div className="flex items-center justify-between mb-5">
         <div>
           <p className="text-mboa-slate text-sm">Good day,</p>
-          <h1 className="text-xl font-bold">{state.user?.name?.split(' ')[0] || 'Friend'} 👋</h1>
+          <h1 className="text-xl font-bold">{state.user?.name?.split(' ')[0] || 'Friend'}</h1>
         </div>
-        <button className="w-10 h-10 rounded-full bg-white card flex items-center justify-center text-lg">🔔</button>
+        <button className="w-10 h-10 rounded-full bg-white card flex items-center justify-center text-mboa-charcoal">
+          <Bell size={19} strokeWidth={1.8} />
+        </button>
       </div>
 
       <div className="card bg-mboa-green text-white p-5 mb-5">
         <div className="flex items-center gap-3 mb-2">
-          <span className="text-3xl">🔥</span>
+          <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
+            <Flame size={24} strokeWidth={2} className="text-white" />
+          </div>
           <div>
             <p className="text-2xl font-bold leading-none">{state.streak} day streak</p>
             <p className="text-sm opacity-90">{state.xp} XP · {current.name}</p>
@@ -66,7 +72,9 @@ export default function Home() {
             onClick={() => navigate(f.to)}
             className="card min-w-[150px] p-4 text-left flex-shrink-0 active:scale-95 transition-transform"
           >
-            <div className="text-2xl mb-2">{f.icon}</div>
+            <div className="w-10 h-10 rounded-xl bg-mboa-pale flex items-center justify-center mb-2">
+              <Icon name={f.icon} size={20} strokeWidth={2} className="text-mboa-green" />
+            </div>
             <p className="font-semibold text-sm leading-tight mb-1">{f.title}</p>
             <p className="text-xs text-mboa-slate leading-tight">{f.desc}</p>
           </button>
@@ -79,7 +87,9 @@ export default function Home() {
         className="card w-full p-4 mb-6 text-left active:scale-95 transition-transform"
       >
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-12 h-12 rounded-2xl bg-mboa-pale flex items-center justify-center text-2xl">{nextLesson.emoji}</div>
+          <div className="w-12 h-12 rounded-2xl bg-mboa-pale flex items-center justify-center">
+            <Icon name={nextLesson.icon} size={22} strokeWidth={2} className="text-mboa-green" />
+          </div>
           <div>
             <p className="font-semibold">{nextLesson.title}</p>
             <p className="text-xs text-mboa-slate">{state.completedLessons.length}/{allLessons.length} lessons complete</p>
@@ -118,7 +128,7 @@ export default function Home() {
         </div>
         {answered !== null && (
           <p className={`text-sm mt-3 font-medium ${answered === DAILY_QUIZ.correct ? 'text-mboa-green' : 'text-red-500'}`}>
-            {answered === DAILY_QUIZ.correct ? 'Correct! +5 XP 🎉' : 'Not quite — sleeping under a treated net is the best prevention.'}
+            {answered === DAILY_QUIZ.correct ? 'Correct! +5 XP' : 'Not quite — sleeping under a treated net is the best prevention.'}
           </p>
         )}
       </div>

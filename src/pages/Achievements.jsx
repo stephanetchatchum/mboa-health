@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { Footprints, Flame, Search, HeartPulse, HeartHandshake, BookOpen, Trophy } from 'lucide-react';
 import Screen from '../components/Screen';
 import { useApp, BADGES, getLevel } from '../context/AppContext';
+
+const BADGE_ICONS = { Footprints, Flame, Search, HeartPulse, HeartHandshake, BookOpen, Trophy };
 
 const LEADERBOARD_FAKE = [
   { name: 'Amara O.', flag: '🇳🇬', xp: 1240 },
@@ -44,13 +47,16 @@ export default function Achievements() {
       <div className="grid grid-cols-3 gap-3 mb-8">
         {BADGES.map((badge) => {
           const earned = state.badges.includes(badge.id);
+          const BadgeIcon = BADGE_ICONS[badge.icon];
           return (
             <button
               key={badge.id}
               onClick={() => setTapped(badge)}
               className={`card p-3 flex flex-col items-center text-center ${earned ? 'border-2 border-amber-400' : 'opacity-50'}`}
             >
-              <span className="text-3xl mb-1">{badge.icon}</span>
+              <div className={`w-11 h-11 rounded-full flex items-center justify-center mb-1.5 ${earned ? 'bg-amber-100' : 'bg-mboa-border'}`}>
+                <BadgeIcon size={22} strokeWidth={2} className={earned ? 'text-amber-500' : 'text-mboa-slate'} />
+              </div>
               <span className="text-[11px] font-semibold leading-tight">{badge.name}</span>
             </button>
           );
@@ -61,7 +67,9 @@ export default function Achievements() {
         <div className="fixed inset-0 z-50 flex items-center justify-center px-6">
           <div className="absolute inset-0 bg-black/40" onClick={() => setTapped(null)} />
           <div className="relative bg-white rounded-3xl p-6 text-center w-full animate-pop">
-            <span className="text-5xl">{tapped.icon}</span>
+            <div className="w-16 h-16 rounded-full bg-mboa-pale flex items-center justify-center mx-auto">
+              {(() => { const I = BADGE_ICONS[tapped.icon]; return <I size={32} strokeWidth={2} className="text-mboa-green" />; })()}
+            </div>
             <h3 className="font-bold text-lg mt-2">{tapped.name}</h3>
             <p className="text-sm text-mboa-slate mt-1">{tapped.condition}</p>
             <button onClick={() => setTapped(null)} className="mt-4 bg-mboa-green text-white font-semibold px-6 py-2 rounded-2xl">Close</button>
