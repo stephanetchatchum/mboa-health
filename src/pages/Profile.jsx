@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Screen from '../components/Screen';
 import { useApp } from '../context/AppContext';
@@ -13,50 +13,21 @@ function timeAgo(ts) {
   return `${Math.floor(hrs / 24)}d ago`;
 }
 
-const TIER_LABEL = { free: 'MBOA Free', pro: 'MBOA Pro', max: 'MBOA Max' };
-
 export default function Profile() {
-  const { state, setApiKey, updateUser, toggleDarkMode, logout } = useApp();
+  const { state, setApiKey, toggleDarkMode, logout } = useApp();
   const navigate = useNavigate();
   const [showApiInput, setShowApiInput] = useState(false);
   const [keyDraft, setKeyDraft] = useState(state.apiKey);
-  const [showEditProfile, setShowEditProfile] = useState(false);
-  const [editDraft, setEditDraft] = useState({
-    name: state.user?.name || '',
-    age: state.user?.age || '',
-    country: state.user?.country || '',
-  });
-  const [toast, setToast] = useState('');
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(''), 2000);
-    return () => clearTimeout(t);
-  }, [toast]);
-
-  const comingSoon = (label) => setToast(`${label} — coming soon 👀`);
-
-  const saveProfile = () => {
-    const initialsStr = (editDraft.name || 'Friend')
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .slice(0, 2)
-      .toUpperCase();
-    updateUser({ ...editDraft, avatarInitials: initialsStr || 'ME' });
-    setShowEditProfile(false);
-    setToast('Profile updated ✓');
-  };
 
   const settings = [
-    { label: 'Edit Profile', action: () => setShowEditProfile((s) => !s) },
-    { label: 'Notification Preferences', action: () => comingSoon('Notification Preferences') },
-    { label: 'Language', action: () => comingSoon('Language') },
+    { label: 'Edit Profile', action: () => {} },
+    { label: 'Notification Preferences', action: () => {} },
+    { label: 'Language', action: () => {} },
     { label: 'API Key (Symptom Checker AI)', action: () => setShowApiInput((s) => !s) },
     { label: 'Achievements & Leaderboard', action: () => navigate('/achievements') },
-    { label: `MBOA Pro & Plans (${TIER_LABEL[state.subscriptionTier] || 'MBOA Free'})`, action: () => navigate('/subscription') },
-    { label: 'Privacy Policy', action: () => comingSoon('Privacy Policy') },
-    { label: 'Terms of Service', action: () => comingSoon('Terms of Service') },
+    { label: 'MBOA Pro & Plans', action: () => navigate('/subscription') },
+    { label: 'Privacy Policy', action: () => {} },
+    { label: 'Terms of Service', action: () => {} },
   ];
 
   return (
@@ -105,35 +76,6 @@ export default function Profile() {
         </div>
       </div>
 
-      {showEditProfile && (
-        <div className="card p-4 mb-4 flex flex-col gap-3">
-          <input
-            placeholder="Full Name"
-            value={editDraft.name}
-            onChange={(e) => setEditDraft({ ...editDraft, name: e.target.value })}
-            className="w-full border border-mboa-border rounded-2xl px-3 py-2 text-sm outline-none focus:border-mboa-green"
-          />
-          <div className="flex gap-3">
-            <input
-              placeholder="Age"
-              type="number"
-              value={editDraft.age}
-              onChange={(e) => setEditDraft({ ...editDraft, age: e.target.value })}
-              className="flex-1 border border-mboa-border rounded-2xl px-3 py-2 text-sm outline-none focus:border-mboa-green"
-            />
-            <input
-              placeholder="Country"
-              value={editDraft.country}
-              onChange={(e) => setEditDraft({ ...editDraft, country: e.target.value })}
-              className="flex-1 border border-mboa-border rounded-2xl px-3 py-2 text-sm outline-none focus:border-mboa-green"
-            />
-          </div>
-          <button onClick={saveProfile} className="bg-mboa-green text-white text-sm font-semibold px-4 py-2 rounded-2xl">
-            Save Changes
-          </button>
-        </div>
-      )}
-
       {showApiInput && (
         <div className="card p-4 mb-4">
           <p className="text-xs text-mboa-slate mb-2">Optional: add your Anthropic API key to enable AI-powered symptom analysis. Stored locally on your device only.</p>
@@ -154,12 +96,6 @@ export default function Profile() {
       >
         Log Out
       </button>
-
-      {toast && (
-        <div className="fixed bottom-24 left-1/2 -translate-x-1/2 bg-mboa-charcoal text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg z-50">
-          {toast}
-        </div>
-      )}
     </Screen>
   );
 }
